@@ -1,4 +1,4 @@
-import streamlit as st
+﻿import streamlit as st
 import pandas as pd
 import time
 import backend as bk
@@ -11,8 +11,15 @@ def show():
     """
     Renders the API Integration Page
     """
-    st.title("🔗 External Data Integration")
-    st.markdown("Connect your E-commerce or Social Media accounts to fetch reviews automatically.")
+    st.markdown("""
+    <div class="page-hero api-hero">
+        <div>
+            <span class="page-kicker">Data Pipeline</span>
+            <h1>External Data Integration</h1>
+            <p>Connect ecommerce or social channels, fetch live reviews, and send them straight into AI sentiment analysis.</p>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
     
     # Feature Gating
     plan = st.session_state.user_info.get('plan', 'free')
@@ -23,6 +30,7 @@ def show():
     c1, c2 = st.columns([2, 1])
     
     with c1:
+        st.markdown("<div class='surface-card api-connect-card'><p class='section-heading'>Connection Setup</p>", unsafe_allow_html=True)
         source = st.selectbox("Select Data Source", ["Shoppee", "Lazada", "Twitter/X Feed", "Google Reviews"])
         api_key = st.text_input("API Access Token", type="password", help="Paste your production API key here.")
         
@@ -61,3 +69,14 @@ def show():
                     
                     status.update(label="Analysis Complete!", state="complete", expanded=False)
                     st.toast(f"Data fetched from {source}", icon="📥")
+        st.markdown("</div>", unsafe_allow_html=True)
+
+    with c2:
+        st.markdown("""
+        <div class="surface-card api-info-card">
+            <p class="section-heading">What happens next</p>
+            <div class="info-step"><span>1</span><strong>Authenticate</strong><small>Validate your selected source.</small></div>
+            <div class="info-step"><span>2</span><strong>Fetch Reviews</strong><small>Pull review text into the workspace.</small></div>
+            <div class="info-step"><span>3</span><strong>Analyze</strong><small>Generate labels and dashboard charts.</small></div>
+        </div>
+        """, unsafe_allow_html=True)

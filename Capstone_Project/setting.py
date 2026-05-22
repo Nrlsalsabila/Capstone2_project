@@ -1,4 +1,4 @@
-import streamlit as st
+﻿import streamlit as st
 import time
 import styles as ui
 import sqlite3
@@ -27,15 +27,22 @@ def show():
     """
     Renders the Settings Page UI
     """
-    st.title("⚙️ System Configuration")
-    st.markdown("Manage your application preferences and analysis parameters.")
+    st.markdown("""
+    <div class="page-hero settings-hero">
+        <div>
+            <span class="page-kicker">Workspace Control</span>
+            <h1>Workspace Settings</h1>
+            <p>Personalize your app preferences, tune sentiment thresholds, and manage account security from one clean control center.</p>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     # Create Tabs for better organization
     tab_general, tab_analysis, tab_account = st.tabs(["General", "Analysis Model", "Account"])
 
     # --- TAB 1: GENERAL SETTINGS ---
     with tab_general:
-        st.subheader("Application Preferences")
+        st.markdown("<div class='surface-card settings-card'><p class='section-heading'>Application Preferences</p>", unsafe_allow_html=True)
         
         c1, c2 = st.columns(2)
         with c1:
@@ -53,10 +60,11 @@ def show():
             with st.spinner("Saving..."):
                 time.sleep(0.8)
                 st.toast("Preferences saved successfully!", icon="✅")
+        st.markdown("</div>", unsafe_allow_html=True)
 
     # --- TAB 2: ANALYSIS MODEL ---
     with tab_analysis:
-        st.subheader("AI Sensitivity Tuning")
+        st.markdown("<div class='surface-card settings-card'><p class='section-heading'>AI Sensitivity Tuning</p>", unsafe_allow_html=True)
         st.info("Adjusting these thresholds determines how the AI classifies reviews as Positive or Negative.")
         
         # Sliders for thresholds
@@ -74,36 +82,70 @@ def show():
             with st.spinner("Re-calibrating model..."):
                 time.sleep(1)
                 st.toast("Model parameters updated!", icon="🤖")
+        st.markdown("</div>", unsafe_allow_html=True)
 
     # --- TAB 3: ACCOUNT ---
     with tab_account:
-        st.subheader("Profile Management")
+        st.markdown("<div class='surface-card settings-card'><p class='section-heading'>Profile Management</p>", unsafe_allow_html=True)
         
         if st.session_state.user_info:
             user = st.session_state.user_info
             current_username = user['username']
             
             # Profile Header
-            c_av, c_det = st.columns([1, 4])
-            with c_av:
-                st.markdown(f"""
-                <div style="width: 80px; height: 80px; border-radius: 50%; background-color: #5d5fef; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: bold; color: white;">
-                    {current_username[:2].upper()}
+            st.markdown(f"""
+            <div class="profile-management-card">
+                <div class="profile-avatar-large">{current_username[:2].upper()}</div>
+                <div class="profile-summary">
+                    <span class="profile-eyebrow">Account profile</span>
+                    <h3>{current_username}</h3>
+                    <div class="profile-meta-row">
+                        <span>Member since {user.get('created_at', '2025-01-01')}</span>
+                        <span>{user.get('plan', 'basic').upper()} PLAN</span>
+                    </div>
                 </div>
-                """, unsafe_allow_html=True)
-            with c_det:
-                st.markdown(f"### {current_username}")
-                st.caption(f"Member since: {user.get('created_at', '2025-01-01')}")
-                # Updated the default plan from 'free' to 'basic' to match your system rules!
-                st.caption(f"Plan: **{user.get('plan', 'basic').upper()}**")
+            </div>
+            """, unsafe_allow_html=True)
 
             st.divider()
             
             # --- NEW: UPDATE PROFILE FORM ---
             st.markdown("#### 👤 Update Username")
             with st.form("update_username_form"):
-                st.info("Changing your username will update your login credentials.")
-                new_username = st.text_input("New Username", value=current_username)
+                st.markdown(
+                    """
+                    <div style="
+                        background:#000000 !important;
+                        color:#FDE047 !important;
+                        -webkit-text-fill-color:#FDE047 !important;
+                        border:2px solid #FDE047 !important;
+                        border-radius:8px !important;
+                        padding:12px 14px !important;
+                        margin:0 0 14px 0 !important;
+                        font-size:15px !important;
+                        font-weight:900 !important;
+                        line-height:1.45 !important;
+                    ">Changing your username will update your login credentials.</div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                st.markdown(
+                    """
+                    <div style="
+                        color:#FDE047 !important;
+                        -webkit-text-fill-color:#FDE047 !important;
+                        background:#000000 !important;
+                        display:inline-block !important;
+                        border-radius:6px !important;
+                        padding:4px 8px !important;
+                        margin:0 0 8px 0 !important;
+                        font-size:15px !important;
+                        font-weight:900 !important;
+                    ">New Username</div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                new_username = st.text_input("New Username", value=current_username, label_visibility="collapsed")
                 
                 submit_username = st.form_submit_button("Save Username", type="primary")
                 
@@ -131,8 +173,42 @@ def show():
             st.markdown("#### 🔐 Security")
             with st.form("change_pass"):
                 c_p1, c_p2 = st.columns(2)
-                with c_p1: st.text_input("New Password", type="password")
-                with c_p2: st.text_input("Confirm New Password", type="password")
+                with c_p1:
+                    st.markdown(
+                        """
+                        <div style="
+                            color:#FDE047 !important;
+                            -webkit-text-fill-color:#FDE047 !important;
+                            background:#000000 !important;
+                            display:inline-block !important;
+                            border-radius:6px !important;
+                            padding:4px 8px !important;
+                            margin:0 0 8px 0 !important;
+                            font-size:15px !important;
+                            font-weight:900 !important;
+                        ">New Password</div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                    st.text_input("New Password", type="password", label_visibility="collapsed")
+                with c_p2:
+                    st.markdown(
+                        """
+                        <div style="
+                            color:#FDE047 !important;
+                            -webkit-text-fill-color:#FDE047 !important;
+                            background:#000000 !important;
+                            display:inline-block !important;
+                            border-radius:6px !important;
+                            padding:4px 8px !important;
+                            margin:0 0 8px 0 !important;
+                            font-size:15px !important;
+                            font-weight:900 !important;
+                        ">Confirm New Password</div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                    st.text_input("Confirm New Password", type="password", label_visibility="collapsed")
                 
                 if st.form_submit_button("Update Password"):
                     st.toast("Password updated successfully", icon="🔒")
@@ -143,3 +219,4 @@ def show():
             st.markdown("#### 🚨 Danger Zone")
             if st.button("Delete Account", type="secondary"):
                 st.error("Please contact support to delete your account.")
+        st.markdown("</div>", unsafe_allow_html=True)

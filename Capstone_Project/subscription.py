@@ -1,4 +1,4 @@
-import streamlit as st
+﻿import streamlit as st
 import time
 import auth
 
@@ -6,8 +6,17 @@ def show():
     """
     Renders the Subscription/Upgrade Page
     """
-    st.title("💎 Upgrade Your Plan")
-    st.markdown("Unlock the full potential of your AI analytics.")
+    st.markdown("""
+    <div class="subscription-page">
+        <div class="subscription-header">
+            <div>
+                <span class="subscription-kicker">Plans</span>
+                <h1 class="subscription-hero">Scale Your Product Intelligence</h1>
+                <p class="subscription-subtitle">Choose the plan that unlocks the highest-value AI review insights for your team.</p>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
     
     current_plan = st.session_state.user_info.get('plan', 'free')
     
@@ -16,16 +25,23 @@ def show():
     # 1. BASIC PLAN
     with c1:
         st.markdown("""
-        <div style="background-color: #1e1e1e; padding: 20px; border-radius: 10px; border-top: 5px solid #00C853; text-align: center; height: 400px;">
-            <h3 style="color: #00C853;">BASIC</h3>
-            <h1 style="color: white;">MYR 48.99<span style="font-size: 16px; color: #888;">/mo</span></h1>
-            <hr style="border-color: #333;">
-            <ul style="text-align: left; color: #ddd; list-style-type: none; padding: 0;">
-                <li>✅ 500 Rows Analysis</li>
-                <li>✅ Basic Charts</li>
-                <li>✅ PDF Export</li>
-                <li>✅ API Integration</li>
-                <li>❌ Real-time Monitor</li>
+        <div class="subscription-card subscription-card-basic">
+            <div class="subscription-card-head">
+                <div>
+                    <div class="subscription-card-topline">For growing teams</div>
+                    <h3 class="subscription-plan">BASIC</h3>
+                </div>
+                <div class="subscription-plan-icon">B</div>
+            </div>
+            <div class="subscription-price">MYR 48.99<span>/mo</span></div>
+            <p class="subscription-card-copy">Core review analytics for smaller product teams.</p>
+            <hr>
+            <ul class="subscription-features">
+                <li><span class="feature-icon good">✓</span><span>500 Rows Analysis</span></li>
+                <li><span class="feature-icon good">✓</span><span>Basic Charts</span></li>
+                <li><span class="feature-icon good">✓</span><span>PDF Export</span></li>
+                <li><span class="feature-icon good">✓</span><span>API Integration</span></li>
+                <li><span class="feature-icon bad">×</span><span>Real-time Monitor</span></li>
             </ul>
         </div>
         """, unsafe_allow_html=True)
@@ -46,16 +62,23 @@ def show():
     # 2. PREMIUM PLAN
     with c2:
         st.markdown("""
-        <div style="background-color: #1e1e1e; padding: 20px; border-radius: 10px; border-top: 5px solid #FFD700; text-align: center; height: 400px; box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);">
-            <h3 style="color: #FFD700;">PREMIUM</h3>
-            <h1 style="color: white;">MYR 99.99<span style="font-size: 16px; color: #888;">/mo</span></h1>
-            <hr style="border-color: #333;">
-            <ul style="text-align: left; color: #ddd; list-style-type: none; padding: 0;">
-                <li>✅ Unlimited Analysis</li>
-                <li>✅ Advanced Charts</li>
-                <li>✅ PDF & Excel Export</li>
-                <li>✅ API Integration</li>
-                <li>✅ Real-time Monitor</li>
+        <div class="subscription-card subscription-card-premium">
+            <div class="subscription-card-head">
+                <div>
+                    <div class="subscription-card-topline">Best for full insights</div>
+                    <h3 class="subscription-plan">PREMIUM</h3>
+                </div>
+                <div class="subscription-plan-icon premium">P</div>
+            </div>
+            <div class="subscription-price">MYR 99.99<span>/mo</span></div>
+            <p class="subscription-card-copy">Advanced reporting and monitoring for active teams.</p>
+            <hr>
+            <ul class="subscription-features">
+                <li><span class="feature-icon good">✓</span><span>Unlimited Analysis</span></li>
+                <li><span class="feature-icon good">✓</span><span>Advanced Charts</span></li>
+                <li><span class="feature-icon good">✓</span><span>PDF & Excel Export</span></li>
+                <li><span class="feature-icon good">✓</span><span>API Integration</span></li>
+                <li><span class="feature-icon good">✓</span><span>Real-time Monitor</span></li>
             </ul>
         </div>
         """, unsafe_allow_html=True)

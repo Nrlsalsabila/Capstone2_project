@@ -225,9 +225,9 @@ class RealTimeMonitor:
                         y=scores,
                         name='Sentiment Score',
                         marker_color=[
-                            '#4CAF50' if s > self.threshold_positive 
-                            else '#F44336' if s < self.threshold_negative 
-                            else '#FFD93D' for s in scores
+                            '#16A34A' if s > self.threshold_positive 
+                            else '#DC2626' if s < self.threshold_negative 
+                            else '#F97316' for s in scores
                         ]
                     )
                 ])
@@ -240,9 +240,9 @@ class RealTimeMonitor:
                         name='Sentiment Score',
                         marker=dict(
                             color=[
-                                '#4CAF50' if s > self.threshold_positive 
-                                else '#F44336' if s < self.threshold_negative 
-                                else '#FFD93D' for s in scores
+                                '#16A34A' if s > self.threshold_positive 
+                                else '#DC2626' if s < self.threshold_negative 
+                                else '#F97316' for s in scores
                             ],
                             size=8
                         )
@@ -257,7 +257,7 @@ class RealTimeMonitor:
                     y=scores,
                     mode='lines+markers',
                     name='Sentiment Score',
-                    line=dict(color='#4CAF50', width=2),
+                    line=dict(color='#16A34A', width=2),
                     marker=dict(size=6),
                     hovertemplate='<b>Time:</b> %{x}<br>' +
                                  '<b>Sentiment:</b> %{y:.3f}<br>' +
@@ -269,21 +269,21 @@ class RealTimeMonitor:
                     fig.add_hline(
                         y=self.threshold_positive,
                         line_dash="dash",
-                        line_color="#4CAF50",
+                        line_color="#16A34A",
                         annotation_text="Positive Threshold",
                         annotation_position="top left"
                     )
                     fig.add_hline(
                         y=self.threshold_negative,
                         line_dash="dash",
-                        line_color="#F44336",
+                        line_color="#DC2626",
                         annotation_text="Negative Threshold",
                         annotation_position="bottom left"
                     )
                     fig.add_hline(
                         y=0,
                         line_dash="solid",
-                        line_color="#888888",
+                        line_color="#F97316",
                         annotation_text="Neutral Line",
                         annotation_position="bottom right"
                     )
@@ -313,8 +313,8 @@ class RealTimeMonitor:
                 y=max(scores) + 0.1 if scores else 0,
                 text=f'Current Avg: {current_avg:.3f}',
                 showarrow=False,
-                bgcolor='rgba(0,0,0,0.5)',
-                font=dict(color='white')
+                bgcolor='rgba(31,41,61,0.92)',
+                font=dict(color='#FFFFFF')
             )
         
         return fig
@@ -346,7 +346,7 @@ class RealTimeMonitor:
             
             labels = ['Positive', 'Negative', 'Neutral']
             values = [positive_count, negative_count, neutral_count]
-            colors = ['#4CAF50', '#F44336', '#FFD93D']
+            colors = ['#16A34A', '#DC2626', '#F97316']
             
             fig = go.Figure(data=[
                 go.Pie(

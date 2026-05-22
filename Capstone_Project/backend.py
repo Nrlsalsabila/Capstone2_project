@@ -1,4 +1,4 @@
-import pandas as pd
+﻿import pandas as pd
 import numpy as np
 import io
 import logging
@@ -111,7 +111,7 @@ def plot_sentiment_distribution(df):
     counts.columns = ['Label', 'Count']
     
     # Custom Color Map
-    color_map = {'Positive': '#4CAF50', 'Negative': '#F44336', 'Neutral': '#FF9800'}
+    color_map = {'Positive': '#16A34A', 'Negative': '#DC2626', 'Neutral': '#F97316'}
     
     fig = px.pie(
         counts, 
@@ -126,7 +126,7 @@ def plot_sentiment_distribution(df):
     fig.update_layout(
         paper_bgcolor='rgba(0,0,0,0)', 
         plot_bgcolor='rgba(0,0,0,0)',
-        font_color="white",
+        font_color="#1E293B",
         margin=dict(t=40, b=0, l=0, r=0),
         legend=dict(orientation="h", yanchor="bottom", y=-0.1, xanchor="center", x=0.5)
     )
@@ -142,20 +142,20 @@ def plot_score_histogram(df, pos_thresh, neg_thresh):
         df, 
         x='Sentiment Score', 
         nbins=20,
-        color_discrete_sequence=['#5d5fef'],
+        color_discrete_sequence=['#F97316'],
         title="Score Distribution"
     )
     
     # Add Threshold Lines
-    fig.add_vline(x=pos_thresh, line_dash="dash", line_color="#4CAF50", annotation_text="Pos")
-    fig.add_vline(x=neg_thresh, line_dash="dash", line_color="#F44336", annotation_text="Neg")
+    fig.add_vline(x=pos_thresh, line_dash="dash", line_color="#16A34A", annotation_text="Pos")
+    fig.add_vline(x=neg_thresh, line_dash="dash", line_color="#DC2626", annotation_text="Neg")
     
     fig.update_layout(
         xaxis_title="Sentiment Score",
         yaxis_title="Count",
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
-        font_color="white",
+        font_color="#1E293B",
         margin=dict(t=40, b=0, l=0, r=0),
         bargap=0.1
     )

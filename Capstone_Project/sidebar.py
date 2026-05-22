@@ -1,7 +1,8 @@
-import streamlit as st
+﻿import streamlit as st
 from streamlit_option_menu import option_menu
 import styles as ui
 import logging
+from html import escape
 
 # Setup logger
 logger = logging.getLogger("app")
@@ -18,26 +19,29 @@ def show_sidebar():
         if st.session_state.user_info:
             plan = st.session_state.user_info.get('plan', 'free').upper()
             username = st.session_state.user_info.get('username', 'User')
+            safe_username = escape(str(username))
+            safe_initials = escape(str(username)[:2].upper())
             
             # Dynamic Colors based on Plan
             if plan == 'PREMIUM':
-                avatar_bg = "linear-gradient(135deg, #FFD700 0%, #FFA500 100%)"
+                avatar_bg = "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)"
                 badge_class = "badge-premium"
             elif plan == 'BASIC':
-                avatar_bg = "linear-gradient(135deg, #00C853 0%, #69F0AE 100%)"
+                avatar_bg = "linear-gradient(135deg, #1E293B 0%, #F59E0B 100%)"
                 badge_class = "badge-basic"
             else:
-                avatar_bg = "#607D8B"
+                avatar_bg = "#1E293B"
                 badge_class = "badge-free"
             
             # Render Profile Card
             st.markdown(f"""
-            <div class="profile-card" style="margin-bottom: 20px;">
+            <div class="profile-card">
                 <div class="avatar" style="background: {avatar_bg};">
-                    {username[:2].upper()}
+                    {safe_initials}
                 </div>
                 <div class="user-info">
-                    <h4>{username}</h4>
+                    <span class="user-label">Signed in as</span>
+                    <h4>{safe_username}</h4>
                     <p class="{badge_class}">{plan} PLAN</p>
                 </div>
             </div>
@@ -68,25 +72,34 @@ def show_sidebar():
             menu_icon="cast", 
             default_index=0,
             styles={
-                "container": {"padding": "0!important", "background-color": "transparent"},
-                "icon": {"color": "#a259ff", "font-size": "18px"}, 
+                "container": {
+                    "padding": "10px 8px!important",
+                    "background": "linear-gradient(180deg, rgba(22,27,38,0.96), rgba(14,20,32,0.98))",
+                    "border": "1px solid rgba(245,158,11,0.18)",
+                    "border-radius": "8px",
+                    "box-shadow": "0 18px 30px rgba(0,0,0,0.22)"
+                },
+                "icon": {"color": "#FDE68A", "font-size": "18px"}, 
                 "nav-link": {
-                    "font-size": "14px", 
+                    "font-size": "15px", 
                     "text-align": "left", 
-                    "margin": "8px", 
-                    "border-radius": "10px",
-                    "color": "#e0e0e0",
-                    "--hover-color": "#262730"
+                    "margin": "6px 0", 
+                    "padding": "12px 14px",
+                    "border-radius": "8px",
+                    "color": "#E8F1FF",
+                    "font-weight": "700",
+                    "background-color": "transparent",
+                    "--hover-color": "rgba(245, 158, 11, 0.14)"
                 },
                 "nav-link-selected": {
-                    "background-color": "#5d5fef", 
-                    "color": "white",
-                    "font-weight": "600",
-                    "box-shadow": "0 4px 15px rgba(93, 95, 239, 0.4)"
-                },
+                    "background": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)", 
+                    "color": "#111827",
+                    "font-weight": "800",
+                    "box-shadow": "0 10px 20px rgba(245, 158, 11, 0.28)"
+                }
             }
         )
-        
+
         # 4. Handle Logout Logic
         if selected == "Logout":
             st.session_state.logged_in = False
