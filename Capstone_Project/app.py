@@ -170,7 +170,7 @@ if not st.session_state.logged_in:
                     <div class="auth-brand-chip">AI Evaluator Pro</div>
                     <div class="auth-title">Welcome Back</div>
                     <div class="auth-subtitle">Secure sign-in for your AI product intelligence workspace.</div>
-                    <div class="auth-description">Enter your work email and password to continue. Your data is protected with advanced AI access controls.</div>
+                    <div class="auth-description">Enter your username and password to continue. Your data is protected with advanced AI access controls.</div>
                     <div class="auth-trust-row">
                         <span>Sentiment AI</span>
                         <span>Secure access</span>
@@ -181,7 +181,7 @@ if not st.session_state.logged_in:
             """, unsafe_allow_html=True)
             
             with st.form("login_form"):
-                u = st.text_input("Work Email")
+                u = st.text_input("Username")
                 p = st.text_input("Password", type="password")
                 if st.form_submit_button("Sign In with AI-Auth", use_container_width=True):
                     success, user = auth_sys.login(u, p)
